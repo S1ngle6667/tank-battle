@@ -582,13 +582,13 @@ function enemyAI(enemy) {
     const baseY = (ROWS - 2) * TILE;
     const dx = baseX - enemy.x;
     const dy = baseY - enemy.y;
-    const choices = [];
+    let choices = [];
     if (dy > TILE) choices.push(DIR.DOWN);
     if (dy < -TILE) choices.push(DIR.UP);
     if (dx > TILE) choices.push(DIR.RIGHT);
     if (dx < -TILE) choices.push(DIR.LEFT);
     if (choices.length === 0) {
-      choices.push(DIR.UP, DIR.DOWN, DIR.LEFT, DIR.RIGHT);
+      choices = [DIR.UP, DIR.DOWN, DIR.LEFT, DIR.RIGHT];
     }
     // Add some randomness
     if (Math.random() < 0.4) {
